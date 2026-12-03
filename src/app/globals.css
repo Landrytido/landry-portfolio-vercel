@@ -2,40 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-rgb: 248, 249, 250;
+body {
+  background: #f8f9fa;
+  color: #111827;
 }
 
-.dark {
-  --foreground-rgb: 255, 255, 255;
-  --background-rgb: 18, 18, 18;
-}
-
-/* Classes personnalisées pour les couleurs */
-.text-primary-custom {
-  color: #10B981 !important;
-}
-
-.bg-primary-custom {
-  background-color: #10B981 !important;
-}
-
-.border-primary-custom {
-  border-color: #10B981 !important;
+.dark body {
+  background: #121212;
+  color: #f3f4f6;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-rgb));
+  overflow-x: clip;
 }
 
-/* Correction pour éviter le chevauchement avec la navbar fixe */
-section[id] {
-  scroll-margin-top: 80px;
+section[id],
+#top {
+  scroll-margin-top: 72px;
 }
 
-/* Style pour les liens de navigation smooth */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .marquee {
+    animation: marquee 32s linear infinite;
+  }
+
+  .edge {
+    animation: edge 1.2s linear infinite;
+  }
+}
+
+@keyframes edge {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
