@@ -7,7 +7,7 @@ import { container } from "./Section";
 import { otherProjects, Locale } from "./content";
 
 const Card = ({ project, locale }: { project: (typeof otherProjects)[number]; locale: Locale }) => (
-  <article className="group flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 sm:w-[460px]">
+  <article className="group relative flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 sm:w-[460px]">
     <div className="relative h-60 overflow-hidden bg-emerald-950">
       {project.image ? (
         <Image src={project.image} alt={project.title[locale]} fill sizes="460px" className="object-cover object-top transition-transform duration-700 group-hover:scale-110" />

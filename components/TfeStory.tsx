@@ -115,7 +115,7 @@ const TfeStory = ({ locale }: { locale: Locale }) => {
 
   const header = (
     <>
-      <h2 id="projects-title" className="text-4xl md:text-6xl font-bold tracking-tighter">
+      <h2 className="text-4xl md:text-6xl font-bold tracking-tighter">
         {tfe.title[locale]}
       </h2>
       <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-400">{tfe.summary[locale]}</p>

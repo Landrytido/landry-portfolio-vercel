@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useTransform, MotionValue } from "motion/react";
+import { animate, AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform, MotionValue } from "motion/react";
+import { FiMove } from "react-icons/fi";
 import { ease } from "./Reveal";
 import { Locale } from "./content";
 
@@ -48,6 +49,8 @@ const Edge = ({ from, to, a, b, index }: { from: number; to: number; a: Offset; 
 const ClassDiagram = ({ locale }: { locale: Locale }) => {
   const wrap = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  const [touched, setTouched] = useState(false);
+  const reduce = useReducedMotion();
   const offsets = [useOffset(), useOffset(), useOffset(), useOffset(), useOffset(), useOffset()];
 
   useEffect(() => {
@@ -59,6 +62,14 @@ const ClassDiagram = ({ locale }: { locale: Locale }) => {
   }, []);
 
   const canDrag = scale === 1;
+  const taskX = offsets[2].x;
+
+  // Un petit coup de pouce pour montrer que les classes bougent.
+  useEffect(() => {
+    if (reduce || !canDrag || touched) return;
+    const timer = setTimeout(() => animate(taskX, [0, 26, -14, 0], { duration: 1.1, ease: "easeInOut" }), 2800);
+    return () => clearTimeout(timer);
+  }, [reduce, canDrag, touched, taskX]);
 
   return (
     <figure className="w-full min-w-0">
@@ -69,6 +80,22 @@ const ClassDiagram = ({ locale }: { locale: Locale }) => {
               <Edge key={`${from}-${to}`} from={from} to={to} a={offsets[from]} b={offsets[to]} index={index} />
             ))}
           </svg>
+          <AnimatePresence>
+            {canDrag && !touched && (
+              <motion.div
+                key="hint"
+                className="pointer-events-none absolute left-[190px] top-[6px] flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-zinc-950 shadow-lg"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: [0, -4, 0] }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ opacity: { delay: 2, duration: 0.4 }, y: { delay: 2, duration: 1.6, repeat: Infinity } }}
+                aria-hidden="true"
+              >
+                <FiMove />
+                {locale === "fr" ? "Glisse une classe" : "Drag a class"}
+              </motion.div>
+            )}
+          </AnimatePresence>
           {nodes.map((node, index) => (
             <motion.div
               key={node.name}
@@ -77,6 +104,7 @@ const ClassDiagram = ({ locale }: { locale: Locale }) => {
               } ${canDrag ? "cursor-grab active:cursor-grabbing" : ""}`}
               style={{ left: node.x, top: node.y, width: BOX_W, height: BOX_H, x: offsets[index].x, y: offsets[index].y }}
               drag={canDrag}
+              onDragStart={() => setTouched(true)}
               dragConstraints={{ left: -node.x, top: -node.y, right: W - BOX_W - node.x, bottom: H - BOX_H - node.y }}
               dragElastic={0.15}
               initial={{ opacity: 0, scale: 0 }}

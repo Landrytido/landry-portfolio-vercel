@@ -6,6 +6,7 @@ import { MotionConfig, motion, useScroll } from "motion/react";
 import Navbar from "../../components/Navbar";
 import HeroSection from "../../components/HeroSection";
 import Marquee from "../../components/Marquee";
+import AnalysisFile from "../../components/AnalysisFile";
 import TfeStory from "../../components/TfeStory";
 import AegcShowcase from "../../components/AegcShowcase";
 import OtherProjects from "../../components/OtherProjects";
@@ -42,6 +43,7 @@ export default function Home() {
           <HeroSection locale={locale} />
           <Marquee />
           <TfeStory locale={locale} />
+          <AnalysisFile locale={locale} />
           <AegcShowcase locale={locale} />
           <OtherProjects locale={locale} />
           <ExperienceSection locale={locale} />

@@ -114,6 +114,10 @@ export const otherProjects: {
     },
     stack: "React · Spring Boot · MySQL · JWT",
     image: "/images/Tshirt.png",
+    links: [
+      { href: "https://github.com/Landrytido/TshirtFrontend", label: "Code (front)" },
+      { href: "https://github.com/Landrytido/TshirtBack", label: "Code (back)" },
+    ],
   },
   {
     title: { fr: "Réservation de terrains de tennis", en: "Tennis court booking" },
@@ -123,6 +127,7 @@ export const otherProjects: {
     },
     stack: "HTML · CSS · Bootstrap · Spring Boot",
     image: "/images/Tennis.png",
+    links: [{ href: "https://github.com/Landrytido/Tennis", label: "Code" }],
   },
   {
     title: { fr: "Feuilles de temps", en: "Time sheets" },
@@ -219,3 +224,100 @@ export const education: { title: Text; school: string; period: Text; detail?: Te
     period: { fr: "2021-2022", en: "2021-2022" },
   },
 ];
+
+// Dossier d'analyse du TFE : chiffres et scénarios repris du rapport.
+export const analysis: {
+  title: Text;
+  intro: Text;
+  stats: { value: number; label: Text }[];
+  sequenceTitle: Text;
+  replay: Text;
+  scenarios: {
+    name: Text;
+    participants: string[];
+    messages: { from: number; to: number; text: Text }[];
+  }[];
+  rulesTitle: Text;
+  rules: List;
+} = {
+  title: { fr: "Le dossier d'analyse", en: "The analysis file" },
+  intro: {
+    fr: "Le rapport du TFE contient un dossier d'analyse complet : cahier des charges, règles de gestion, cas d'utilisation, modèle de données et diagrammes de séquence.",
+    en: "The final-year report includes a full analysis file: requirements, business rules, use cases, data model and sequence diagrams.",
+  },
+  stats: [
+    { value: 9, label: { fr: "modules fonctionnels", en: "functional modules" } },
+    { value: 24, label: { fr: "besoins fonctionnels", en: "functional requirements" } },
+    { value: 10, label: { fr: "exigences non fonctionnelles", en: "non-functional requirements" } },
+    { value: 3, label: { fr: "diagrammes de séquence", en: "sequence diagrams" } },
+  ],
+  sequenceTitle: { fr: "Trois scénarios en diagrammes de séquence", en: "Three scenarios as sequence diagrams" },
+  replay: { fr: "Rejouer", en: "Replay" },
+  scenarios: [
+    {
+      name: { fr: "Connexion", en: "Login" },
+      participants: ["Utilisateur", "React", "AuthController", "AuthService", "MySQL"],
+      messages: [
+        { from: 0, to: 1, text: { fr: "Saisit email et mot de passe", en: "Enters email and password" } },
+        { from: 1, to: 2, text: { fr: "POST /api/auth/login", en: "POST /api/auth/login" } },
+        { from: 2, to: 3, text: { fr: "Délègue", en: "Delegates" } },
+        { from: 3, to: 4, text: { fr: "Cherche l'email", en: "Looks up the email" } },
+        { from: 3, to: 3, text: { fr: "Compare le hash BCrypt", en: "Compares the BCrypt hash" } },
+        { from: 3, to: 3, text: { fr: "Génère le JWT (24 h)", en: "Generates the JWT (24 h)" } },
+        { from: 2, to: 1, text: { fr: "Token JWT + utilisateur", en: "JWT + user info" } },
+        { from: 1, to: 1, text: { fr: "Stocke le token, ouvre le dashboard", en: "Stores the token, opens the dashboard" } },
+        { from: 1, to: 1, text: { fr: "Ensuite : Authorization: Bearer", en: "Then: Authorization: Bearer" } },
+      ],
+    },
+    {
+      name: { fr: "Création d'une note", en: "Creating a note" },
+      participants: ["Utilisateur", "React", "JwtAuthFilter", "NoteController", "NoteService", "NoteRepository"],
+      messages: [
+        { from: 0, to: 1, text: { fr: "Remplit le formulaire", en: "Fills in the form" } },
+        { from: 1, to: 2, text: { fr: "POST /api/notes + JWT", en: "POST /api/notes + JWT" } },
+        { from: 2, to: 2, text: { fr: "Valide et extrait le userId", en: "Validates, extracts userId" } },
+        { from: 2, to: 3, text: { fr: "Requête authentifiée", en: "Authenticated request" } },
+        { from: 3, to: 4, text: { fr: "Délègue", en: "Delegates" } },
+        { from: 4, to: 4, text: { fr: "Crée la Note (userId)", en: "Builds the Note (userId)" } },
+        { from: 4, to: 5, text: { fr: "INSERT", en: "INSERT" } },
+        { from: 3, to: 1, text: { fr: "200 OK + note créée", en: "200 OK + created note" } },
+        { from: 1, to: 0, text: { fr: "Liste mise à jour", en: "List updated" } },
+      ],
+    },
+    {
+      name: { fr: "Statut d'une tâche", en: "Task status" },
+      participants: ["Utilisateur", "React", "JwtAuthFilter", "TaskController", "TaskService", "TaskRepository"],
+      messages: [
+        { from: 0, to: 1, text: { fr: "Clique sur le statut", en: "Clicks the status" } },
+        { from: 1, to: 2, text: { fr: "PUT /api/tasks/{id}/toggle", en: "PUT /api/tasks/{id}/toggle" } },
+        { from: 2, to: 2, text: { fr: "Valide et extrait le userId", en: "Validates, extracts userId" } },
+        { from: 2, to: 3, text: { fr: "Requête authentifiée", en: "Authenticated request" } },
+        { from: 3, to: 4, text: { fr: "Délègue", en: "Delegates" } },
+        { from: 4, to: 4, text: { fr: "Vérifie le propriétaire", en: "Checks the owner" } },
+        { from: 4, to: 4, text: { fr: "Met à jour statut + date", en: "Updates status + date" } },
+        { from: 4, to: 5, text: { fr: "UPDATE", en: "UPDATE" } },
+        { from: 3, to: 1, text: { fr: "200 OK + tâche mise à jour", en: "200 OK + updated task" } },
+        { from: 1, to: 0, text: { fr: "Affichage mis à jour", en: "Display updated" } },
+      ],
+    },
+  ],
+  rulesTitle: { fr: "Quelques règles de gestion", en: "A few business rules" },
+  rules: {
+    fr: [
+      "Chaque donnée est isolée par utilisateur : on ne lit, modifie ou supprime que ses propres ressources.",
+      "Une note peut exister sans carnet.",
+      "Un carnet qui contient des notes ne peut pas être supprimé, sauf suppression forcée : les notes sont alors conservées, sans carnet.",
+      "Une tâche non terminée dont l'échéance est dépassée passe automatiquement « En retard ».",
+      "Un événement en mode distanciel doit avoir un lien de réunion.",
+      "La date de fin d'un événement ne peut pas précéder sa date de début.",
+    ],
+    en: [
+      "Each user's data is isolated: you only read, edit or delete your own resources.",
+      "A note can exist without a notebook.",
+      "A notebook that still holds notes cannot be deleted unless forced: the notes are then kept, without a notebook.",
+      "An unfinished task past its due date automatically becomes « Overdue ».",
+      "An online event must have a meeting link.",
+      "An event's end date cannot come before its start date.",
+    ],
+  },
+};
