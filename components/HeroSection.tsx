@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { motion, useMotionTemplate, useMotionValue } from "motion/react";
 import ClassDiagram from "./ClassDiagram";
+import PortraitZoom from "./PortraitZoom";
 import { ease } from "./Reveal";
 import { container } from "./Section";
 import { EMAIL, GITHUB, LINKEDIN, Locale } from "./content";
@@ -74,7 +74,7 @@ const HeroSection = ({ locale }: { locale: Locale }) => {
             </a>
           </Rise>
           <Rise delay={1.05} className="mt-8 flex items-center gap-5">
-            <Image src="/images/portrait.jpg" alt={fr ? "Portrait de Landry Tido" : "Portrait of Landry Tido"} width={56} height={56} className="h-14 w-14 rounded-full object-cover ring-2 ring-primary" priority />
+            <PortraitZoom locale={locale} />
             <a href={`mailto:${EMAIL}`} className={link}>E-mail</a>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={link}>LinkedIn</a>
             <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a>
